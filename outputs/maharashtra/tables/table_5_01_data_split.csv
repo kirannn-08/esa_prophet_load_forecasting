@@ -1,0 +1,4 @@
+subset,start,end,time_steps,observed_values,days
+Train,2013-01-01,2020-12-05,2896,2676,2895.0
+Validation,2020-12-06,2022-08-17,620,593,619.0
+Test,2022-08-18,2024-04-28,620,613,619.0

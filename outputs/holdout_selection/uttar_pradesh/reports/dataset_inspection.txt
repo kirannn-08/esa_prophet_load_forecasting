@@ -1,0 +1,103 @@
+DATASET INSPECTION REPORT
+========================================================================
+Title       : Daily electricity demand data for Indian states (2014–2024)
+Creators    : Hunt, Kieran; Bloomfield, Hannah
+Published   : 2025-03-06   Version: 1.0
+DOI         : 10.5281/zenodo.14983362   License: cc-by-4.0
+IEEE citation:
+  K. Hunt and H. Bloomfield, "Daily electricity demand data for Indian states (2014–2024)," Zenodo, ver. 1.0, 2025. [Online]. Available: https://doi.org/10.5281/zenodo.14983362
+
+FILES AND COLUMNS
+- corrected_daily_energy_met_MU.csv  (0.81 MB)
+  table 'corrected_daily_energy_met_MU': 3,955 rows x 38 columns
+    Date                               str            non-null  100.0%  unique     3,900  e.g. 2013-01-01, 2013-01-02, 2013-01-03
+    Andhra Pradesh                     float64        non-null  100.0%  unique     1,347  e.g. 247.4, 253.0, 256.1
+    Arunachal Pradesh                  float64        non-null  100.0%  unique        28  e.g. 1.5, 1.7, 1.6
+    Assam                              float64        non-null  100.0%  unique       330  e.g. 18.6, 17.5, 17.8
+    Bihar                              float64        non-null  100.0%  unique     1,031  e.g. 36.6, 40.5, 39.3
+    Chandigarh                         float64        non-null  100.0%  unique        62  e.g. 3.8, 3.9, 3.7
+    Chhattisgarh                       float64        non-null  100.0%  unique       748  e.g. 64.4, 64.2, 63.7
+    Dadra and Nagar Haveli             float64        non-null   82.4%  unique       173  e.g. 13.5, 13.8, 14.9
+    Daman and Diu                      float64        non-null   82.4%  unique        79  e.g. 5.0, 5.3, 5.7
+    Delhi                              float64        non-null  100.0%  unique       890  e.g. 64.9, 65.0, 67.2
+    Goa                                float64        non-null  100.0%  unique       119  e.g. 8.1, 8.4, 7.9
+    Gujarat                            float64        non-null  100.0%  unique     1,890  e.g. 231.1, 237.5, 241.8
+    Haryana                            float64        non-null  100.0%  unique     1,324  e.g. 98.3, 104.6, 113.2
+    Himachal Pradesh                   float64        non-null  100.0%  unique       256  e.g. 24.7, 25.0, 25.7
+    Jammu and Kashmir                  float64        non-null  100.0%  unique       442  e.g. 28.6, 38.4, 43.3
+    Jharkhand                          float64        non-null  100.0%  unique       264  e.g. 21.6, 21.4, 21.0
+    Karnataka                          float64        non-null  100.0%  unique     1,410  e.g. 171.7, 174.6, 179.9
+    Kerala                             float64        non-null  100.0%  unique       510  e.g. 57.1, 57.7, 58.4
+    Madhya Pradesh                     float64        non-null  100.0%  unique     1,712  e.g. 162.0, 173.4, 176.4
+    Maharashtra                        float64        non-null  100.0%  unique     2,074  e.g. 353.1, 361.7, 357.7
+    Manipur                            float64        non-null  100.0%  unique        35  e.g. 1.5, 1.7, 1.8
+    Meghalaya                          float64        non-null  100.0%  unique        56  e.g. 5.4, 4.9, 5.3
+    Mizoram                            float64        non-null  100.0%  unique        25  e.g. 1.2, 1.0, 1.1
+    Nagaland                           float64        non-null  100.0%  unique        29  e.g. 1.5, 1.6, 1.7
+    Odisha                             float64        non-null  100.0%  unique       781  e.g. 67.5, 64.4, 63.7
+    Puducherry                         float64        non-null  100.0%  unique        82  e.g. 5.5, 5.7, 5.9
+    Punjab                             float64        non-null  100.0%  unique     1,715  e.g. 91.5, 92.4, 94.7
+    Rajasthan                          float64        non-null  100.0%  unique     1,588  e.g. 175.6, 189.0, 196.0
+    Sikkim                             float64        non-null  100.0%  unique        31  e.g. 1.7, 1.3, 1.4
+    Tamil Nadu                         float64        non-null  100.0%  unique     1,502  e.g. 245.3, 247.7, 253.8
+    Telangana                          float64        non-null   89.3%  unique     1,415  e.g. 143.7, 137.56666666666666, 131.4333333333333
+    Tripura                            float64        non-null  100.0%  unique        60  e.g. 2.9, 3.3, 2.5
+    Uttar Pradesh                      float64        non-null  100.0%  unique     2,069  e.g. 219.2, 214.9, 227.2
+    Uttarakhand                        float64        non-null  100.0%  unique       324  e.g. 31.7, 33.0, 33.6
+    West Bengal                        float64        non-null  100.0%  unique     1,115  e.g. 102.0, 101.4, 101.5
+    AMNSIL                             float64        non-null   97.7%  unique       208  e.g. 6.0, 7.4, 7.7
+    Damodar Valley Corporation         float64        non-null  100.0%  unique       356  e.g. 59.3, 57.9, 58.7
+    Total                              float64        non-null  100.0%  unique     3,697  e.g. 2629.8, 2693.9, 2753.0
+
+DETECTED COLUMN ROLES (override in config.py if any is wrong)
+  layout          : wide
+  datetime column : Date   dayfirst: False
+  time-of-day col : None
+  state column    : None
+  demand column   : None
+  other numeric   : []
+  series columns  : ['Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chandigarh', 'Chhattisgarh', 'Dadra and Nagar Haveli', 'Daman and Diu', 'Delhi', 'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh', 'Jammu and Kashmir', 'Jharkhand', 'Karnataka', 'Kerala', 'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland', 'Odisha', 'Puducherry', 'Punjab', 'Rajasthan', 'Sikkim', 'Tamil Nadu', 'Telangana'] …
+
+STATES / SERIES FOUND: 37
+                     state first_timestamp last_timestamp  rows  observed_values  missing_values_%         spacing        mean    max
+                    AMNSIL      2013-01-01     2024-04-28  3955             3863              2.33 1 days 00:00:00   11.495211   21.0
+                 All India      2013-01-01     2024-04-28  3955             3955              0.00 1 days 00:00:00 3464.726043 5224.3
+            Andhra Pradesh      2013-01-01     2024-04-28  3955             3955              0.00 1 days 00:00:00  179.781429  284.8
+         Arunachal Pradesh      2013-01-01     2024-04-28  3955             3955              0.00 1 days 00:00:00    2.044804    3.4
+                     Assam      2013-01-01     2024-04-28  3955             3955              0.00 1 days 00:00:00   26.104804   50.0
+                     Bihar      2013-01-01     2024-04-28  3955             3955              0.00 1 days 00:00:00   78.600215  161.3
+                Chandigarh      2013-01-01     2024-04-28  3955             3955              0.00 1 days 00:00:00    4.465563    8.4
+              Chhattisgarh      2013-01-01     2024-04-28  3955             3954              0.03 1 days 00:00:00   84.059636  144.4
+    Dadra and Nagar Haveli      2013-01-01     2022-05-31  3955             3260             17.57 1 days 00:00:00   16.434248   20.7
+             Daman and Diu      2013-01-01     2022-05-31  3955             3260             17.57 1 days 00:00:00    6.551748    9.5
+Damodar Valley Corporation      2013-01-01     2024-04-28  3955             3955              0.00 1 days 00:00:00   63.495967   81.3
+                     Delhi      2013-01-01     2024-04-28  3955             3955              0.00 1 days 00:00:00   85.594058  153.5
+                       Goa      2013-01-01     2024-04-28  3955             3955              0.00 1 days 00:00:00   10.310860   17.2
+                   Gujarat      2013-01-01     2024-04-28  3955             3955              0.00 1 days 00:00:00  319.027623  511.6
+                   Haryana      2013-01-01     2024-04-28  3955             3955              0.00 1 days 00:00:00  142.877863  273.1
+          Himachal Pradesh      2013-01-01     2024-04-28  3955             3955              0.00 1 days 00:00:00   27.464235   40.7
+         Jammu and Kashmir      2013-01-01     2024-04-28  3955             3955              0.00 1 days 00:00:00   43.132326   67.3
+                 Jharkhand      2013-01-01     2024-04-28  3955             3955              0.00 1 days 00:00:00   24.823578   46.9
+                 Karnataka      2013-01-01     2024-04-28  3955             3955              0.00 1 days 00:00:00  194.441745  336.9
+                    Kerala      2013-01-01     2024-04-28  3955             3955              0.00 1 days 00:00:00   68.854362  111.8
+            Madhya Pradesh      2013-01-01     2024-04-28  3955             3955              0.00 1 days 00:00:00  203.770038  335.9
+               Maharashtra      2013-01-01     2024-04-28  3955             3955              0.00 1 days 00:00:00  439.645272  643.8
+                   Manipur      2013-01-01     2024-04-28  3955             3955              0.00 1 days 00:00:00    2.316157    3.7
+                 Meghalaya      2013-01-01     2024-04-28  3955             3955              0.00 1 days 00:00:00    5.283869    7.8
+                   Mizoram      2013-01-01     2024-04-28  3955             3955              0.00 1 days 00:00:00    1.492845    2.6
+                  Nagaland      2013-01-01     2024-04-28  3955             3955              0.00 1 days 00:00:00    2.077927    3.3
+                    Odisha      2013-01-01     2024-04-28  3955             3955              0.00 1 days 00:00:00   85.977345  148.5
+                Puducherry      2013-01-01     2024-04-28  3955             3955              0.00 1 days 00:00:00    7.381277   11.6
+                    Punjab      2013-01-01     2024-04-28  3955             3955              0.00 1 days 00:00:00  154.279305  343.5
+                 Rajasthan      2013-01-01     2024-04-28  3955             3955              0.00 1 days 00:00:00  219.734918  371.6
+                    Sikkim      2013-01-01     2024-04-28  3955             3955              0.00 1 days 00:00:00    1.361188    3.0
+                Tamil Nadu      2013-01-01     2024-04-28  3955             3955              0.00 1 days 00:00:00  293.143464  442.3
+                 Telangana      2014-06-02     2024-04-28  3955             3532             10.70 1 days 00:00:00  178.989892  311.0
+                   Tripura      2013-01-01     2024-04-28  3955             3955              0.00 1 days 00:00:00    3.900139    9.5
+             Uttar Pradesh      2013-01-01     2024-04-28  3955             3955              0.00 1 days 00:00:00  313.963123  580.0
+               Uttarakhand      2013-01-01     2024-04-28  3955             3955              0.00 1 days 00:00:00   37.047965   55.8
+               West Bengal      2013-01-01     2024-04-28  3955             3955              0.00 1 days 00:00:00  141.887927  260.4
+
+Overall period          : 2013-01-01 00:00:00  ->  2024-04-28 00:00:00
+Most common spacing     : 1 days 00:00:00
+Unparseable timestamps  : 0 of 3,955 raw rows

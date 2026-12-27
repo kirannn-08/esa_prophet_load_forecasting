@@ -1,0 +1,126 @@
+2026-11-03 20:26:59,194 | INFO    | ========================================================================
+2026-11-03 20:26:59,194 | INFO    | Stage 0 · Methodology block diagram
+2026-11-03 20:26:59,194 | INFO    | ========================================================================
+2026-11-03 20:26:59,319 | INFO    | Fig. 4.1   -> fig_4_01_methodology_block_diagram.png
+2026-11-03 20:26:59,319 | INFO    | Stage 0 — done in 0.1 s
+2026-11-03 20:26:59,319 | INFO    | ========================================================================
+2026-11-03 20:26:59,319 | INFO    | Stage 1 · Dataset download, inspection and loading
+2026-11-03 20:26:59,319 | INFO    | ========================================================================
+2026-11-03 20:26:59,365 | INFO    | Loaded 3,955 raw rows -> 146,335 tidy observations, 37 series (wide layout)
+2026-11-03 20:26:59,399 | INFO    | Inspection report written to /Users/kiranvenkatravelli/Downloads/esa_prophet_load_forecasting/outputs/uttar_pradesh/reports/dataset_inspection.txt
+2026-11-03 20:26:59,399 | INFO    | Table 3.1   -> table_3_01_dataset_overview.csv
+2026-11-03 20:26:59,400 | INFO    | Stage 1 — done in 0.1 s
+2026-11-03 20:26:59,400 | INFO    | ========================================================================
+2026-11-03 20:26:59,400 | INFO    | Stage 2 · Preprocessing
+2026-11-03 20:26:59,400 | INFO    | ========================================================================
+2026-11-03 20:26:59,423 | INFO    | Duplicates: 1821 exact rows dropped, 214 (timestamp, state) keys averaged
+2026-11-03 20:26:59,431 | INFO    | Target 'Uttar Pradesh': daily data, 2013-01-01 00:00:00 -> 2024-04-28 00:00:00, 4,136 grid points, 236 timestamps absent
+2026-11-03 20:26:59,440 | INFO    | Processed series written to /Users/kiranvenkatravelli/Downloads/esa_prophet_load_forecasting/data/processed/uttar_pradesh_daily_processed.csv
+2026-11-03 20:26:59,441 | INFO    | Table 3.2   -> table_3_02_preprocessing_summary.csv
+2026-11-03 20:26:59,441 | INFO    | Frequency support: {'label': 'daily', 'step': '1 days 00:00:00', 'start': '2013-01-01 00:00:00', 'end': '2024-04-28 00:00:00', 'span_days': 4135.0, 'daily_seasonality': False, 'weekly_seasonality': True, 'yearly_seasonality': True, 'holidays': True}
+2026-11-03 20:26:59,441 | INFO    | Stage 2 — done in 0.0 s
+2026-11-03 20:26:59,441 | INFO    | ========================================================================
+2026-11-03 20:26:59,441 | INFO    | Stage 3 · Exploratory data analysis
+2026-11-03 20:26:59,441 | INFO    | ========================================================================
+2026-11-03 20:26:59,442 | INFO    | Table 3.3   -> table_3_03_descriptive_statistics.csv
+2026-11-03 20:26:59,527 | INFO    | Fig. 3.1   -> fig_3_01_demand_over_time.png
+2026-11-03 20:26:59,527 | INFO    | Daily profile skipped: daily data contain no intra-day information.
+2026-11-03 20:26:59,628 | INFO    | Fig. 3.2   -> fig_3_02_weekly_profile.png
+2026-11-03 20:26:59,733 | INFO    | Fig. 3.3   -> fig_3_03_monthly_seasonal_boxplots.png
+2026-11-03 20:26:59,876 | INFO    | Fig. 3.4   -> fig_3_04_yearly_trend.png
+2026-11-03 20:26:59,877 | INFO    | Table 3.4   -> table_3_04_yearly_demand.csv
+2026-11-03 20:26:59,960 | INFO    | Fig. 3.5   -> fig_3_05_demand_distribution.png
+2026-11-03 20:27:00,129 | INFO    | Fig. 3.6   -> fig_3_06_state_correlation.png
+2026-11-03 20:27:00,332 | INFO    | Fig. 3.7   -> fig_3_07_data_availability.png
+2026-11-03 20:27:00,332 | INFO    | Stage 3 — done in 0.9 s
+2026-11-03 20:27:00,332 | INFO    | ========================================================================
+2026-11-03 20:27:00,332 | INFO    | Stage 4 · Holiday and event preparation
+2026-11-03 20:27:00,332 | INFO    | ========================================================================
+2026-11-03 20:27:00,396 | INFO    | Regional calendar UP added 48 extra holiday dates
+2026-11-03 20:27:00,399 | INFO    | Holiday frame: 255 rows, 24 distinct holidays/events (national=210, regional=44, event=1)
+2026-11-03 20:27:00,402 | INFO    | Table 4.1   -> table_4_01_holiday_calendar.csv
+2026-11-03 20:27:00,553 | INFO    | Fig. 3.8   -> fig_3_08_holiday_vs_nonholiday.png
+2026-11-03 20:27:00,554 | INFO    | Table 3.5   -> table_3_05_holiday_deviation.csv
+2026-11-03 20:27:00,555 | INFO    | Stage 4 — done in 0.2 s
+2026-11-03 20:27:00,555 | INFO    | ========================================================================
+2026-11-03 20:27:00,555 | INFO    | Stage 5 · Chronological train / validation / test split
+2026-11-03 20:27:00,555 | INFO    | ========================================================================
+2026-11-03 20:27:00,556 | INFO    | Split  train 2013-01-01 00:00:00 → 2020-12-05 00:00:00 | val 2020-12-06 00:00:00 → 2022-08-17 00:00:00 | test 2022-08-18 00:00:00 → 2024-04-28 00:00:00
+2026-11-03 20:27:00,557 | INFO    | Table 5.1   -> table_5_01_data_split.csv
+2026-11-03 20:27:00,634 | INFO    | Fig. 5.1   -> fig_5_01_train_val_test_split.png
+2026-11-03 20:27:00,635 | INFO    | Stage 5 — done in 0.1 s
+2026-11-03 20:27:00,635 | INFO    | ========================================================================
+2026-11-03 20:27:00,635 | INFO    | Stage 6 · Hyperparameter experiments (train + validation only, never test)
+2026-11-03 20:27:00,635 | INFO    | ========================================================================
+2026-11-03 20:27:00,636 | INFO    | Tuning by rolling-origin CV: 5 origins 2017-10-24 … 2021-08-17, horizon 365 days 00:00:00
+2026-11-03 20:27:00,636 | INFO    | Tuning strategy 'oat', selection metric RMSE (rolling-origin CV)
+2026-11-03 20:27:00,636 | INFO    | Experiment: changepoint_prior_scale
+2026-11-03 20:27:02,425 | INFO    |   changepoint_prior_scale=0.001, seasonality_prior_scale=10.0, holidays_prior_scale=10.0, seasonality_mode=additive | holidays=True -> RMSE=46.17  MAPE=12.102%  (1.5s)
+2026-11-03 20:27:04,459 | INFO    |   changepoint_prior_scale=0.01, seasonality_prior_scale=10.0, holidays_prior_scale=10.0, seasonality_mode=additive | holidays=True -> RMSE=56.49  MAPE=14.748%  (1.6s)
+2026-11-03 20:27:07,358 | INFO    |   changepoint_prior_scale=0.05, seasonality_prior_scale=10.0, holidays_prior_scale=10.0, seasonality_mode=additive | holidays=True -> RMSE=78.43  MAPE=21.054%  (2.4s)
+2026-11-03 20:27:11,552 | INFO    |   changepoint_prior_scale=0.1, seasonality_prior_scale=10.0, holidays_prior_scale=10.0, seasonality_mode=additive | holidays=True -> RMSE=85.6  MAPE=22.774%  (3.4s)
+2026-11-03 20:27:18,162 | INFO    |   changepoint_prior_scale=0.5, seasonality_prior_scale=10.0, holidays_prior_scale=10.0, seasonality_mode=additive | holidays=True -> RMSE=76.69  MAPE=19.313%  (5.3s)
+2026-11-03 20:27:18,162 | INFO    | Experiment: seasonality_prior_scale
+2026-11-03 20:27:20,624 | INFO    |   changepoint_prior_scale=0.05, seasonality_prior_scale=0.01, holidays_prior_scale=10.0, seasonality_mode=additive | holidays=True -> RMSE=78.28  MAPE=21.181%  (2.5s)
+2026-11-03 20:27:23,070 | INFO    |   changepoint_prior_scale=0.05, seasonality_prior_scale=0.1, holidays_prior_scale=10.0, seasonality_mode=additive | holidays=True -> RMSE=75.62  MAPE=20.270%  (2.4s)
+2026-11-03 20:27:25,624 | INFO    |   changepoint_prior_scale=0.05, seasonality_prior_scale=1.0, holidays_prior_scale=10.0, seasonality_mode=additive | holidays=True -> RMSE=77.44  MAPE=20.842%  (2.6s)
+2026-11-03 20:27:25,625 | INFO    | Experiment: holidays_prior_scale
+2026-11-03 20:27:27,751 | INFO    |   changepoint_prior_scale=0.05, seasonality_prior_scale=10.0, holidays_prior_scale=0.01, seasonality_mode=additive | holidays=True -> RMSE=73.11  MAPE=18.881%  (2.1s)
+2026-11-03 20:27:30,130 | INFO    |   changepoint_prior_scale=0.05, seasonality_prior_scale=10.0, holidays_prior_scale=0.1, seasonality_mode=additive | holidays=True -> RMSE=76.57  MAPE=20.401%  (2.4s)
+2026-11-03 20:27:32,638 | INFO    |   changepoint_prior_scale=0.05, seasonality_prior_scale=10.0, holidays_prior_scale=1.0, seasonality_mode=additive | holidays=True -> RMSE=77.23  MAPE=20.613%  (2.5s)
+2026-11-03 20:27:32,638 | INFO    | Experiment: seasonality_mode
+2026-11-03 20:27:35,216 | INFO    |   changepoint_prior_scale=0.05, seasonality_prior_scale=10.0, holidays_prior_scale=10.0, seasonality_mode=multiplicative | holidays=True -> RMSE=63.34  MAPE=16.166%  (2.6s)
+2026-11-03 20:27:35,217 | INFO    | Experiment: combination of the best value of each parameter
+2026-11-03 20:27:36,712 | INFO    |   changepoint_prior_scale=0.001, seasonality_prior_scale=0.1, holidays_prior_scale=0.01, seasonality_mode=multiplicative | holidays=True -> RMSE=41.7  MAPE=10.452%  (1.5s)
+2026-11-03 20:27:36,712 | INFO    | Best by rolling-origin CV: {'growth': 'linear', 'changepoint_prior_scale': 0.001, 'seasonality_prior_scale': 0.1, 'holidays_prior_scale': 0.01, 'seasonality_mode': 'multiplicative'} (RMSE = 41.7)
+2026-11-03 20:27:38,088 | INFO    |   growth=logistic, changepoint_prior_scale=0.001, seasonality_prior_scale=0.1, holidays_prior_scale=0.01, seasonality_mode=multiplicative | holidays=True -> RMSE=41.98  MAPE=10.730%  (1.4s)
+2026-11-03 20:27:38,727 | INFO    |   changepoint_prior_scale=0.001, seasonality_prior_scale=0.1, holidays_prior_scale=0.01, seasonality_mode=multiplicative | holidays=False -> RMSE=41.59  MAPE=10.414%  (0.6s)
+2026-11-03 20:27:38,729 | INFO    | Table 6.1   -> table_6_01_hyperparameter_experiments.csv
+2026-11-03 20:27:38,729 | INFO    | Table 6.2   -> table_6_02_growth_comparison.csv
+2026-11-03 20:27:38,895 | INFO    | Fig. 6.1   -> fig_6_01_hyperparameter_comparison.png
+2026-11-03 20:27:38,998 | INFO    | Fig. 6.2   -> fig_6_02_changepoint_prior_sensitivity.png
+2026-11-03 20:27:38,998 | INFO    | Table 6.3   -> table_6_03_holiday_ablation.csv
+2026-11-03 20:27:39,076 | INFO    | Fig. 6.3   -> fig_6_03_holiday_ablation.png
+2026-11-03 20:27:39,076 | INFO    | Stage 6 — done in 38.4 s
+2026-11-03 20:27:39,076 | INFO    | ========================================================================
+2026-11-03 20:27:39,076 | INFO    | Stage 7 · Final model (train+validation) and test forecast
+2026-11-03 20:27:39,076 | INFO    | ========================================================================
+2026-11-03 20:27:39,567 | INFO    | Model saved to /Users/kiranvenkatravelli/Downloads/esa_prophet_load_forecasting/outputs/uttar_pradesh/models/prophet_final_train_val.json
+2026-11-03 20:27:39,672 | INFO    | Fig. 6.4   -> fig_6_04_prophet_fit_changepoints.png
+2026-11-03 20:27:39,886 | INFO    | Fig. 6.5   -> fig_6_05_prophet_components.png
+2026-11-03 20:27:39,975 | INFO    | Fig. 6.6   -> fig_6_06_test_forecast.png
+2026-11-03 20:27:40,058 | INFO    | Fig. 6.7   -> fig_6_07_test_forecast_zoom.png
+2026-11-03 20:27:40,058 | INFO    | Stage 7 — done in 1.0 s
+2026-11-03 20:27:40,058 | INFO    | ========================================================================
+2026-11-03 20:27:40,058 | INFO    | Stage 8 · Performance evaluation
+2026-11-03 20:27:40,058 | INFO    | ========================================================================
+2026-11-03 20:27:40,061 | INFO    | TEST: {'n': 598, 'MAE': 34.2342, 'MSE': 1810.5016, 'RMSE': 42.55, 'MAPE_%': 9.0685, 'sMAPE_%': 8.809, 'R2': 0.7318, 'mape_points_excluded': 0, 'coverage_%': 83.2776, 'interval_width': 118.8211}
+2026-11-03 20:27:40,062 | INFO    | Table 6.4   -> table_6_04_test_metrics.csv
+2026-11-03 20:27:40,066 | INFO    | Table 6.5   -> table_6_05_horizon_metrics.csv
+2026-11-03 20:27:40,136 | INFO    | Fig. 6.8   -> fig_6_08_residual_distribution.png
+2026-11-03 20:27:40,212 | INFO    | Fig. 6.9   -> fig_6_09_residuals_over_time.png
+2026-11-03 20:27:40,315 | INFO    | Fig. 6.10  -> fig_6_10_residual_diagnostics.png
+2026-11-03 20:27:40,421 | INFO    | Fig. 6.11  -> fig_6_11_error_profile.png
+2026-11-03 20:27:40,523 | INFO    | Fig. 6.12  -> fig_6_12_horizon_performance.png
+2026-11-03 20:27:40,525 | INFO    | Rolling-origin CV: 6 cutoffs from 2017-10-24 12:00:00 to 2022-05-18 00:00:00, horizon 90 days 00:00:00
+2026-11-03 20:27:42,923 | INFO    | Table 6.6   -> table_6_06_cv_folds.csv
+2026-11-03 20:27:42,927 | INFO    | Table 6.7   -> table_6_07_cv_by_horizon.csv
+2026-11-03 20:27:43,036 | INFO    | Fig. 6.13  -> fig_6_13_cross_validation_horizon.png
+2026-11-03 20:27:43,036 | INFO    | Stage 8 — done in 3.0 s
+2026-11-03 20:27:43,036 | INFO    | ========================================================================
+2026-11-03 20:27:43,036 | INFO    | Stage 9 · Trend, seasonality, holiday and changepoint interpretation
+2026-11-03 20:27:43,036 | INFO    | ========================================================================
+2026-11-03 20:27:43,049 | INFO    | Table 6.8   -> table_6_08_changepoints.csv
+2026-11-03 20:27:43,050 | INFO    | Table 6.9   -> table_6_09_seasonal_amplitudes.csv
+2026-11-03 20:27:43,050 | INFO    | Table 6.10  -> table_6_10_holiday_effects.csv
+2026-11-03 20:27:43,124 | INFO    | Fig. 6.14  -> fig_6_14_changepoint_magnitudes.png
+2026-11-03 20:27:43,203 | INFO    | Fig. 6.15  -> fig_6_15_holiday_effects.png
+2026-11-03 20:27:43,203 | INFO    | Stage 9 — done in 0.2 s
+2026-11-03 20:27:43,203 | INFO    | ========================================================================
+2026-11-03 20:27:43,203 | INFO    | Stage 10 · Operational forecast and results report
+2026-11-03 20:27:43,203 | INFO    | ========================================================================
+2026-11-03 20:27:43,776 | INFO    | Model saved to /Users/kiranvenkatravelli/Downloads/esa_prophet_load_forecasting/outputs/uttar_pradesh/models/prophet_final_all_data.json
+2026-11-03 20:27:43,846 | INFO    | Fig. 6.16  -> fig_6_16_future_forecast.png
+2026-11-03 20:27:43,851 | INFO    | Results summary written to /Users/kiranvenkatravelli/Downloads/esa_prophet_load_forecasting/outputs/uttar_pradesh/reports/results_summary.md
+2026-11-03 20:27:43,851 | INFO    | Stage 10 — done in 0.6 s
+2026-11-03 20:27:43,852 | INFO    | All done. Start with /Users/kiranvenkatravelli/Downloads/esa_prophet_load_forecasting/outputs/uttar_pradesh/reports/results_summary.md

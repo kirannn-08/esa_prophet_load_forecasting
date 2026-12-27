@@ -1,0 +1,363 @@
+% =============================================================================
+%  Electricity load forecasting for Indian states with Prophet — IEEE paper
+% -----------------------------------------------------------------------------
+%  Every number in this file is copied from a run of the project pipeline:
+%    outputs/<series>/reports/results_summary.md        (per-series results)
+%    outputs/comparison/reports/model_comparison.md      (CV-tuned models)
+%    outputs/holdout_selection/comparison/...            (holdout-tuned models)
+%    paper/tables/paper_numbers.csv                      (test bias, 2023 shares)
+%  Figures: paper/figures/ (built by  python paper/make_paper_figures.py).
+%  Compile: pdflatex main && pdflatex main   (or upload the paper/ folder to Overleaf)
+% =============================================================================
+\documentclass[conference]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{newtxtext,newtxmath}   % Times text and maths, as in IEEE publications
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}}
+
+\begin{document}
+
+\title{Electricity Load Forecasting for Indian States Using Prophet: Trend, Multiple Seasonalities, Holidays and Changepoints}
+
+\author{\IEEEauthorblockN{Ravelli Kiran Venkat (24EEB0A53) }
+\IEEEauthorblockA{\textit{Department of Electrical Engineering}\\
+\textit{National Institute of Technology Warangal}\\
+Warangal, Telangana, India\\
+kiranvenkatravelli@gmail.com}}
+
+\maketitle
+
+\begin{abstract}
+Forecasts of electrical energy demand from a few days to a year ahead support generation scheduling, power purchase and network planning. This paper applies the Prophet decomposable time-series model to daily energy-met data of the Indian grid from January 2013 to April 2024. Three models are built: Maharashtra and Uttar Pradesh, the two states with the largest energy consumption in 2023, and the all-India total. Each model combines a piecewise-linear trend with automatically placed changepoints, Fourier weekly and yearly seasonality, national and state-specific Indian holidays, and the 2020 COVID-19 lockdown as a one-off event. Hyperparameters are selected by rolling-origin cross-validation on the training and validation data, and each final model is evaluated once on a 20-month test period (August 2022 to April 2024). The test mean absolute percentage error (MAPE) is 8.05\% for Maharashtra, 9.07\% for Uttar Pradesh and 5.74\% for All India. Holiday effects reduce the cross-validated RMSE by 2.92\% for Maharashtra and 6.60\% for All India, but not for Uttar Pradesh. The nominal 95\% prediction intervals cover only 72--83\% of the test days, and the Maharashtra and national models under-forecast the demand growth after 2022. A first selection on a single validation window gave settings that transferred poorly to the test period (Uttar Pradesh MAPE 20.97\%); both selections are reported. Prophet gives interpretable and reasonably accurate forecasts up to one year ahead, but its trend extrapolation and uncertainty intervals must be checked before operational use.
+\end{abstract}
+
+\begin{IEEEkeywords}
+load forecasting, electricity demand, Prophet, time-series decomposition, holiday effects, cross-validation, Indian power system
+\end{IEEEkeywords}
+
+% =============================================================================
+\section{Introduction}
+% =============================================================================
+Electricity demand in India has grown steadily over the last decade, and state load dispatch centres and distribution utilities must plan generation, power purchase and maintenance well in advance. Medium-term forecasts, from a few weeks to a year ahead, are needed for these decisions, and they must account for long-term growth, strong seasonal variation driven by summer heat and the monsoon, the weekly working cycle, and a large number of national and regional holidays.
+
+Classical statistical models and machine-learning models are both widely used for load forecasting \cite{hong2016}. Prophet \cite{taylor2018} is a decomposable regression model that represents a series as the sum of a trend, seasonal terms and holiday effects. Its parameters have a direct physical reading (growth rate, seasonal amplitude, holiday effect), it tolerates missing data, and it lets the analyst add domain knowledge such as holiday calendars. These properties suit electrical engineering applications where the model must be explained to planners, not only scored.
+
+This paper makes three contributions:
+\begin{enumerate}
+\item Prophet models for the two largest state loads and the national load of India, built on a public dataset \cite{hunt2025data} with national and state holiday calendars and an explicit COVID-19 lockdown event.
+\item A leakage-free evaluation: a chronological train/validation/test split, hyperparameter selection by rolling-origin cross-validation on training and validation data only, and a single evaluation on a 20-month test period, including error by forecast horizon and calibration of the prediction intervals.
+\item An honest comparison of two selection schemes, a single validation window and rolling-origin cross-validation, which shows how strongly the choice of validation period affects the selected trend flexibility and the test accuracy.
+\end{enumerate}
+
+The rest of the paper is organised as follows. Section~\ref{sec:data} describes the data and preprocessing, Section~\ref{sec:method} the model and the experimental design, Section~\ref{sec:results} the results, and Section~\ref{sec:discussion} the limitations. Section~\ref{sec:conclusion} concludes.
+
+% =============================================================================
+\section{Data}\label{sec:data}
+% =============================================================================
+\subsection{Dataset}
+The data are the daily electricity demand records for Indian states published by Hunt and Bloomfield \cite{hunt2025data}, scraped from India's national grid. The file used here, \texttt{corrected\_daily\_energy\_met\_MU}, gives the energy supplied by the grid to each state per day in million units (MU, i.e.\ GWh). The authors recommend this quality-controlled version, which corrects transcription errors. The quantity is energy \emph{met}, so it excludes unserved demand during shortages.
+
+The record runs from 1 January 2013 to 28 April 2024 (4,136 calendar days). Of these, 236 days are absent from the file. Another 55 dates appear twice: 43 of the duplicates are identical, and the 12 conflicting ones are averaged. The national column (\texttt{Total}) equals the sum of all states plus two non-state entities (AMNSIL and Damodar Valley Corporation) and is used as the all-India series.
+
+\subsection{Choice of series}
+Maharashtra and Uttar Pradesh are the two largest consumers in the dataset, with 12.59\% and 9.17\% of the national energy met in 2023. Gujarat is a close third (9.14\%). Maharashtra lies in western India and Uttar Pradesh in the north. The two show clearly different seasonal behaviour (Table~\ref{tab:eda}), so together with the national total they test the model on three different load patterns.
+
+\subsection{Preprocessing}
+Each series is placed on a regular daily grid. Outliers are detected with a robust rolling rule: a value is removed when its distance from a centred one-week rolling median exceeds six scaled median absolute deviations. This removed 18 values for Maharashtra, 75 for Uttar Pradesh and 16 for All India. After cleaning, 6.14\%, 7.52\% and 6.09\% of the days are missing, and the longest gap is 82 days. Short gaps of up to six days are interpolated for the exploratory analysis only. Prophet is fitted on observed values alone, since it does not require a complete series, so no imputed value enters model fitting or evaluation.
+
+\subsection{Exploratory analysis}
+Table~\ref{tab:eda} summarises the three series, and Fig.~\ref{fig:demand} shows the national series. All three grow by 4--6\% per year. Maharashtra peaks in April (pre-monsoon heat) and is lowest in July, when the monsoon reduces cooling load. Uttar Pradesh and All India both peak in June and are lowest in November. The seasonal swing is largest in Uttar Pradesh, where the highest monthly mean is 1.43 times the lowest. Sundays are 1.6--3.6\% below the weekday mean. Demand on holidays, measured against a same-weekday baseline, is significantly lower in Maharashtra and All India (Mann--Whitney $U$ test, $p<10^{-14}$) but not in Uttar Pradesh ($p=0.43$).
+
+\begin{table}[!t]
+\caption{Descriptive Statistics of the Three Daily Series (2013--2024)}
+\label{tab:eda}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & MH & UP & All India \\
+\midrule
+Mean (MU/day)              & 439.3  & 315.3  & 3,467.1 \\
+Std.\ deviation (MU/day)   & 74.0   & 78.8   & 567.3   \\
+Range (MU/day)             & 269--644 & 176--580 & 2,250--5,224 \\
+Growth 2014--2023 (\%/yr)  & 4.19   & 5.95   & 4.83    \\
+Peak / lowest month        & Apr / Jul & Jun / Nov & Jun / Nov \\
+Max/min month ratio        & 1.22   & 1.43   & 1.12    \\
+Sunday vs.\ Mon--Fri (\%)  & $-3.61$ & $-1.59$ & $-3.49$ \\
+Holiday deviation (\%)     & $-3.52$ & $-0.10$ & $-2.39$ \\
+Holiday test $p$-value     & $2.1\times10^{-20}$ & 0.43 & $9.2\times10^{-15}$ \\
+\bottomrule
+\multicolumn{4}{@{}l@{}}{\footnotesize MH: Maharashtra; UP: Uttar Pradesh.}
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{all_india_demand.png}
+\caption{Daily all-India energy met with its 30-day rolling mean and the outliers removed in preprocessing.}
+\label{fig:demand}
+\end{figure}
+
+% =============================================================================
+\section{Methodology}\label{sec:method}
+% =============================================================================
+Fig.~\ref{fig:method} shows the workflow. Each of the three series is processed independently with the same settings.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize,
+              minimum width=0.88\columnwidth, inner sep=3pt},
+  data/.style={box, fill=blue!7},
+  model/.style={box, fill=orange!10},
+  eval/.style={box, fill=green!8},
+  arr/.style={-{Stealth[length=4pt]}, thick},
+  node distance=3.2mm]
+\node[data]  (a) {\textbf{Daily energy met}, Zenodo record \cite{hunt2025data}, 2013--2024 (MU/day)};
+\node[data,  below=of a] (b) {\textbf{Preprocessing}: duplicates, daily grid, rolling-MAD outlier removal};
+\node[data,  below=of b] (c) {\textbf{Calendar}: national + state holidays, 2020 lockdown event};
+\node[model, below=of c] (d) {\textbf{Chronological split}: train / validation / test (70 / 15 / 15\%)};
+\node[model, below=of d] (e) {\textbf{Hyperparameter selection} on train + validation:\\ rolling-origin CV, 5 origins, 365-day horizon};
+\node[model, below=of e] (f) {\textbf{Final Prophet fit} on train + validation: $y = g + s + h + \varepsilon$};
+\node[eval,  below=of f] (g) {\textbf{Single test evaluation} (Aug 2022 -- Apr 2024):\\ errors, horizons, interval coverage, components};
+\node[eval,  below=of g] (h) {\textbf{Refit on all data} $\rightarrow$ 90-day operational forecast};
+\foreach \u/\v in {a/b,b/c,c/d,d/e,e/f,f/g,g/h} \draw[arr] (\u) -- (\v);
+\end{tikzpicture}
+\caption{Forecasting workflow. The test period is used only in the final evaluation.}
+\label{fig:method}
+\end{figure}
+
+\subsection{Prophet model}
+Prophet \cite{taylor2018} models the series as
+\begin{equation}
+y(t) = g(t) + s(t) + h(t) + \varepsilon_t \label{eq:additive}
+\end{equation}
+in additive mode, or as
+\begin{equation}
+y(t) = g(t)\,\bigl[1 + s(t) + h(t)\bigr] + \varepsilon_t \label{eq:mult}
+\end{equation}
+in multiplicative mode, where seasonal and holiday effects scale with the trend level. Here $g(t)$ is the trend, $s(t)$ the seasonality, $h(t)$ the holiday effects and $\varepsilon_t$ a normally distributed error.
+
+\emph{Trend.} The linear trend has $S$ candidate changepoints $s_j$ at which the growth rate may change:
+\begin{equation}
+g(t) = \bigl(k + \mathbf{a}(t)^{\top}\boldsymbol{\delta}\bigr)\,t + \bigl(m + \mathbf{a}(t)^{\top}\boldsymbol{\gamma}\bigr),
+\end{equation}
+where $k$ is the base growth rate, $m$ the offset, $a_j(t)=1$ for $t\ge s_j$ and $0$ otherwise, $\delta_j$ the rate change at $s_j$, and $\gamma_j=-s_j\delta_j$ keeps $g(t)$ continuous. The rate changes have a sparse prior $\delta_j \sim \mathrm{Laplace}(0,\tau)$, so the changepoint prior scale $\tau$ controls how flexible the trend is. $S=25$ candidates are placed uniformly in the first 90\% of the training history. A logistic trend that saturates at a capacity $C$ was also tested, with $C$ set to 1.3 times the maximum training demand.
+
+\emph{Seasonality.} Each periodic effect with period $P$ is a Fourier series
+\begin{equation}
+s(t) = \sum_{n=1}^{N} \left[ a_n \cos\!\left(\frac{2\pi n t}{P}\right) + b_n \sin\!\left(\frac{2\pi n t}{P}\right) \right],
+\end{equation}
+with a $\mathcal{N}(0,\sigma^2)$ prior on the coefficients. Yearly ($P=365.25$ days, $N=10$) and weekly ($P=7$, $N=3$) terms are used; a daily term is not meaningful for daily totals.
+
+\emph{Holidays.} With $Z(t)$ an indicator matrix of the holidays that fall on day $t$, $h(t)=Z(t)\boldsymbol{\kappa}$ with $\kappa_i \sim \mathcal{N}(0,\nu^2)$. The calendar is built with the \texttt{holidays} Python package and contains 19 national holidays, plus six state holidays for Maharashtra (for example Ganesh Chaturthi and Maharashtra Day) and four for Uttar Pradesh. Diwali receives a window of one day on each side. The national lockdown of 25 March to 31 May 2020 is entered as a single 68-day event, so that the trend does not bend to absorb this one-off shock.
+
+The model is fitted by maximum a posteriori estimation. Prediction intervals at 95\% nominal coverage are obtained from 1,000 simulated future trajectories, which include future trend changes and observation noise \cite{taylor2018}.
+
+\subsection{Data split}
+The data are split in time order. The first 70\% (1 January 2013 to 5 December 2020) form the training set, the next 15\% (6 December 2020 to 17 August 2022) the validation set, and the last 15\% (18 August 2022 to 28 April 2024, 620 days) the test set. The test set contains 613, 598 and 608 observed days for the three series.
+
+\subsection{Hyperparameter selection}
+Four hyperparameters are tuned: the changepoint prior scale $\tau \in \{0.001, 0.01, 0.05, 0.1, 0.5\}$, the seasonality prior scale $\sigma$ and the holiday prior scale $\nu$, each in $\{0.01, 0.1, 1, 10\}$, and the seasonality mode (additive or multiplicative). These ranges follow the Prophet documentation. A one-at-a-time search starts from Prophet's defaults ($\tau=0.05$, $\sigma=\nu=10$, additive). Each parameter is varied with the others at their defaults, the best value of each is combined, and the best-scoring configuration among all candidates is retained. Linear and logistic growth are then compared with the selected parameters.
+
+Each candidate is scored by the root mean square error (RMSE) of rolling-origin cross-validation \cite{tashman2000,bergmeir2012} on training and validation data. The model is refitted on all data up to each of five forecast origins between 24 October 2017 and 17 August 2021 and scored on the following 365 days, so every fold covers a full seasonal cycle. Days inside the lockdown window are not scored, because no model could anticipate this shock from an earlier origin. The test set is not used in any selection step.
+
+\subsection{Evaluation}
+The selected model is refitted on training and validation data and evaluated once on the test period. With actual demand $y_i$, forecast $\hat{y}_i$ and $n$ test days:
+\begin{align}
+\mathrm{MAE}  &= \tfrac{1}{n}\textstyle\sum_i |y_i-\hat{y}_i|, \\
+\mathrm{RMSE} &= \sqrt{\tfrac{1}{n}\textstyle\sum_i (y_i-\hat{y}_i)^2}, \\
+\mathrm{MAPE} &= \tfrac{100}{n}\textstyle\sum_i |y_i-\hat{y}_i|/|y_i|, \\
+R^2 &= 1 - \textstyle\sum_i (y_i-\hat{y}_i)^2 \big/ \textstyle\sum_i (y_i-\bar{y})^2 .
+\end{align}
+MAE and RMSE are in MU/day and scale with the size of the series, so the series are compared on MAPE, the symmetric MAPE (sMAPE) and $R^2$ \cite{hyndman2006}. The prediction intervals are judged by their coverage (share of test days inside the 95\% interval), their mean width as a percentage of mean test demand, and the share of days with a negative lower bound, which is physically impossible. Errors are also reported for windows of 7 to 365 days from the forecast origin. Finally, the model is refitted on the complete dataset to produce a 90-day forecast beyond the data.
+
+The pipeline uses Python 3.12, Prophet 1.5.0 with CmdStanPy 1.3.0, pandas 3.0.2 and holidays 0.108, with a fixed random seed for the simulated intervals.
+
+% =============================================================================
+\section{Results}\label{sec:results}
+% =============================================================================
+\subsection{Selected hyperparameters}
+Table~\ref{tab:tuning} lists the selected settings. In all three cases the strongest effect comes from the changepoint prior scale. Reducing $\tau$ from the default 0.05 to 0.001, which makes the trend almost a straight line, lowers the cross-validated RMSE by 42\% for Maharashtra (74.76 to 43.39~MU/day), by 41\% for Uttar Pradesh (78.43 to 46.17) and by 21\% for All India (304.61 to 239.21), with the other parameters at their defaults. A flexible trend follows short-lived swings in the history and then extrapolates them a full year ahead. Multiplicative seasonality is chosen for Uttar Pradesh and All India, consistent with seasonal swings that grow with the load. Linear growth beats logistic growth for all three series.
+
+\begin{table}[!t]
+\caption{Hyperparameters Selected by Rolling-Origin CV and CV Error (5 Origins, 365-Day Horizon)}
+\label{tab:tuning}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & MH & UP & All India \\
+\midrule
+Growth                          & linear & linear & linear \\
+Seasonality mode                & additive & multipl. & multipl. \\
+Changepoint prior $\tau$        & 0.001 & 0.001 & 0.001 \\
+Seasonality prior $\sigma$      & 10 & 0.1 & 0.1 \\
+Holiday prior $\nu$             & 10 & 0.01 & 1 \\
+\midrule
+CV RMSE, defaults (MU/day)      & 74.76 & 78.43 & 304.61 \\
+CV RMSE, selected (MU/day)      & 43.39 & 41.70 & 238.10 \\
+CV MAPE, selected (\%)          & 7.50 & 10.45 & 4.86 \\
+RMSE change from holidays (\%)  & $-2.92$ & $+0.27$ & $-6.60$ \\
+\bottomrule
+\multicolumn{4}{@{}l@{}}{\footnotesize MH: Maharashtra; UP: Uttar Pradesh.}
+\end{tabular}
+\end{table}
+
+The holiday ablation in Table~\ref{tab:tuning} agrees with the exploratory test. Holiday effects improve the cross-validated RMSE for Maharashtra and All India, where holidays measurably reduce demand, and slightly worsen it for Uttar Pradesh, where no holiday effect was found. For Uttar Pradesh the search also selected the smallest holiday prior ($\nu=0.01$), which shrinks the holiday effects towards zero.
+
+\subsection{Test-set performance}
+Table~\ref{tab:test} gives the test results and Fig.~\ref{fig:test} the forecasts. All India has the lowest percentage error (MAPE 5.74\%), because state-level fluctuations partly cancel in the national total. Uttar Pradesh has the highest MAPE (9.07\%) but the highest $R^2$ (0.73): its large seasonal swing is captured well, and the largest errors occur in the July--September quarters of 2022 and 2023, when the monsoon-season peaks exceed the forecast.
+
+\begin{table}[!t]
+\caption{Test-Set Performance (18 Aug 2022 -- 28 Apr 2024), Evaluated Once}
+\label{tab:test}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & MH & UP & All India \\
+\midrule
+Observed test days $n$          & 613 & 598 & 608 \\
+MAE (MU/day)                    & 45.00 & 34.23 & 255.33 \\
+RMSE (MU/day)                   & 51.81 & 42.55 & 308.42 \\
+MAPE (\%)                       & 8.05 & 9.07 & 5.74 \\
+sMAPE (\%)                      & 8.41 & 8.81 & 5.93 \\
+$R^2$                           & $-0.10$ & 0.73 & 0.27 \\
+Mean error (\% of mean demand)  & $+6.60$ & $-1.11$ & $+4.73$ \\
+Days under-forecast (\%)        & 80.6 & 39.0 & 83.7 \\
+\midrule
+95\% interval coverage (\%)     & 80.9 & 83.3 & 72.4 \\
+Interval width (\% of mean)     & 24.0 & 30.9 & 15.5 \\
+Negative lower bounds (\%)      & 0 & 0 & 0 \\
+\bottomrule
+\multicolumn{4}{@{}l@{}}{\footnotesize MH: Maharashtra; UP: Uttar Pradesh.}\\
+\multicolumn{4}{@{}p{0.95\columnwidth}@{}}{\footnotesize Mean error $=$ actual $-$ forecast; positive values mean under-forecasting.}
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{test_forecasts.pdf}
+\caption{Actual and forecast daily energy met over the test period, with the 95\% prediction interval. Each model was fitted on data up to 17 August 2022 and forecasts the whole 20-month period from that origin.}
+\label{fig:test}
+\end{figure*}
+
+The Maharashtra and national models are biased. They under-forecast on 80.6\% and 83.7\% of the test days, by 6.60\% and 4.73\% of mean demand on average, and the gap widens through 2023 (Fig.~\ref{fig:test}). The stiff trend selected by cross-validation extends the 2013--2022 growth rate, but demand in both series grew faster after 2022. For Maharashtra this bias is large compared with the small variance of the test period, so $R^2$ is slightly negative ($-0.10$) even though the MAPE is 8.05\%. The Uttar Pradesh model is nearly unbiased ($-1.11\%$).
+
+\subsection{Error by forecast horizon}
+Fig.~\ref{fig:horizon} shows the error over windows of increasing length from the forecast origin. For Maharashtra and All India the MAPE is 4.69\% and 4.59\% over the first 30 days and 7.15\% and 4.94\% over one year. Uttar Pradesh starts worse (11.93\% over 30 days, 13.78\% over 90 days): demand was well above the forecast in the first 30 days after the origin (mean error $+58.3$~MU/day) and well below it in the following 60 days ($-44.0$~MU/day). The MAPE then improves to 9.51\% over one year. Error therefore depends on the season covered, not only on the lead time. The short windows contain only 6--30 days, so their values are indicative.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{horizon.pdf}
+\caption{Test-set MAPE (a) and 95\% interval coverage (b) over windows of 7 to 365 days from the forecast origin (18 August 2022).}
+\label{fig:horizon}
+\end{figure*}
+
+\subsection{Model components}
+Fig.~\ref{fig:components} shows the fitted components of the national model. The trend rises from 2,610 to 4,010~MU/day between January 2013 and August 2022 (+53.6\%), without any significant changepoint. The yearly cycle has a peak-to-trough range of 13.4\% of the trend level, high from April to September and lowest in November. The weekly cycle has a range of 4.0\%, with Sunday clearly lowest. The holiday component shows the lockdown (mean effect $-10.4\%$ of the trend) and recurring dips on festivals. The largest national holiday effects are Holi ($-10.9\%$), Diwali ($-8.4\%$) and Dussehra ($-7.3\%$). In Maharashtra the yearly range is 23.5\% of trend, and the largest holiday effects are Diwali Bali Pratipada ($-8.8\%$), Holi ($-8.6\%$) and Republic Day ($-7.7\%$). In Uttar Pradesh the yearly range is the largest of the three (39.0\%), in line with its strong summer and monsoon peak, while the weekly range is only 1.9\%.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{all_india_components.png}
+\caption{Fitted components of the all-India model: trend $g(t)$, holiday effects $h(t)$, and weekly and yearly seasonality $s(t)$. Seasonal and holiday effects are multiplicative, in percent of the trend.}
+\label{fig:components}
+\end{figure}
+
+\subsection{Calibration of the prediction intervals}
+The 95\% intervals are too narrow for all three series: test coverage is 80.9\%, 83.3\% and 72.4\% (Table~\ref{tab:test}), and coverage falls as the window grows (Fig.~\ref{fig:horizon}b). Cross-validation on the training data shows the same pattern, with mean coverage of 71--73\% over six 90-day folds. Prophet's intervals include only future trend changes and observation noise \cite{taylor2018}. Because the selected $\tau=0.001$ yields almost no fitted trend changes, the simulated future trend is nearly fixed, and the intervals contain little more than the noise. When the real trend drifts, as in Maharashtra and All India, actual demand leaves the band.
+
+\subsection{Effect of the selection scheme}
+The study first selected hyperparameters on the single validation window (December 2020 to August 2022) and obtained a negative test $R^2$ for both states. The selection was then changed to rolling-origin cross-validation. Table~\ref{tab:selection} and Fig.~\ref{fig:selection} compare the two. The validation window covers the recovery after the COVID-19 lockdown, which does not represent normal growth. For Uttar Pradesh it led to a very flexible trend ($\tau=0.5$) and to intervals so wide (184\% of mean demand) that their lower bound was negative on 35.6\% of the test days, so the high coverage of 92.6\% is not evidence of good calibration. Cross-validation over five origins selected a stiff trend for all three series and lowered the test MAPE for every series, most strongly for Uttar Pradesh (20.97\% to 9.07\%).
+
+\begin{table}[!t]
+\caption{Test Results of the Two Selection Schemes}
+\label{tab:selection}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Series & Scheme & $\tau$ / growth & MAPE (\%) & $R^2$ & Cov.\ (\%) \\
+\midrule
+\multirow{2}{*}{MH} & Holdout & 0.001 / log. & 8.94  & $-0.35$ & 66.2 \\
+                               & CV      & 0.001 / lin. & 8.05  & $-0.10$ & 80.9 \\
+\multirow{2}{*}{UP} & Holdout & 0.5 / lin.   & 20.97 & $-0.04$ & 92.6 \\
+                               & CV      & 0.001 / lin. & 9.07  & 0.73    & 83.3 \\
+\multirow{2}{*}{All India}     & Holdout & 0.001 / log. & 5.90  & 0.21    & 68.4 \\
+                               & CV      & 0.001 / lin. & 5.74  & 0.27    & 72.4 \\
+\bottomrule
+\multicolumn{6}{@{}p{0.95\columnwidth}@{}}{\footnotesize MH: Maharashtra; UP: Uttar Pradesh; Cov.: 95\% interval coverage.}
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{selection_comparison.pdf}
+\caption{Test MAPE (a) and 95\% interval coverage (b) of the models selected on a single validation window and by rolling-origin cross-validation. The dashed line marks the nominal 95\% coverage.}
+\label{fig:selection}
+\end{figure*}
+
+This comparison has a limitation that must be stated. The change of scheme was made after the test results of the first scheme had been seen. The cross-validation scheme itself uses no test data, but the decision to adopt it was informed by the test set, so the improved test scores are not a fully blind estimate. Both sets of results are therefore reported.
+
+\subsection{Operational forecast}
+Fig.~\ref{fig:future} shows the 90-day forecasts (29 April to 27 July 2024) after refitting on the complete dataset. The Maharashtra forecast falls into the monsoon dip, while Uttar Pradesh stays near its summer level. For All India the forecast starts below the last observed days, which were exceptionally high. Given the bias seen in the test period, this forecast may be too low. These forecasts are indicative only: they have not yet been compared with the observed demand for the same months.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{future_forecasts.pdf}
+\caption{Last 120 observed days and the 90-day forecast beyond the data (29 April to 27 July 2024), with the 95\% prediction interval, after refitting on all data.}
+\label{fig:future}
+\end{figure*}
+
+% =============================================================================
+\section{Discussion and Limitations}\label{sec:discussion}
+% =============================================================================
+\emph{Forecast horizon.} The models were evaluated up to 20 months ahead from one origin and up to 12 months ahead from five cross-validation origins. Forecasts beyond one year are extrapolations of a linear trend and a fixed seasonal pattern and should be treated as indicative.
+
+\emph{Trend.} The stiff trend that generalised best across the cross-validation folds cannot follow the faster growth after 2022. A model with an explicit growth driver, such as economic activity or connected load, or periodic refitting as new data arrive, would reduce this bias.
+
+\emph{Weather.} Temperature is a main driver of Indian electricity demand, but no weather variables were used. The dataset includes meteorological data for each state \cite{hunt2025data}, which could be added to Prophet as extra regressors in future work. Forecasts would then depend on weather forecasts.
+
+\emph{Uncertainty.} The intervals are too narrow and should be widened or recalibrated, for example by scaling them on cross-validation residuals, before they are used for reserve planning.
+
+\emph{Data.} The target is energy met, which is below true demand on days with shortages. About 6--8\% of the days are missing, including one 82-day gap. The study also has no benchmark model, such as a seasonal-naive forecast, against which Prophet's skill can be measured.
+
+% =============================================================================
+\section{Conclusion}\label{sec:conclusion}
+% =============================================================================
+Prophet models were built for the daily energy met of Maharashtra, Uttar Pradesh and All India using trend, weekly and yearly seasonality, Indian holiday calendars and a lockdown event. Selected by rolling-origin cross-validation and evaluated once on a 20-month test period, they reach a MAPE of 8.05\%, 9.07\% and 5.74\%. The fitted components are directly interpretable: they show 4--6\% annual growth, a yearly cycle of 13--39\% of the trend level, a Sunday dip, and holiday reductions of up to 9\% of the trend in Maharashtra and 11\% nationally. The main weaknesses are a growing under-forecast when demand accelerates and prediction intervals that cover only 72--83\% of outcomes. The choice of validation period also proved critical: a single post-pandemic window selected settings that more than doubled the Uttar Pradesh test error. Weather regressors, recalibrated intervals and a benchmark comparison are the next steps.
+
+\section*{Data and Code Availability}
+The dataset is openly available under CC BY 4.0 \cite{hunt2025data}. The full pipeline, its configuration, run logs and every table and figure used in this paper are part of the project repository and can be reproduced with \texttt{python main.py -{}-all}.
+
+% TODO: if your institution requires it, add a statement on the use of AI tools here.
+
+% -----------------------------------------------------------------------------
+%  References — CHECK EACH ONE AGAINST THE ORIGINAL BEFORE SUBMISSION.
+%  [hunt2025data] is taken from the Zenodo record metadata (data/raw/zenodo_record.json).
+%  The others are standard references; verify volume, issue and page numbers.
+% -----------------------------------------------------------------------------
+\begin{thebibliography}{00}
+\bibitem{taylor2018} S. J. Taylor and B. Letham, ``Forecasting at scale,'' \emph{The American Statistician}, vol. 72, no. 1, pp. 37--45, 2018, doi: 10.1080/00031305.2017.1380080.
+\bibitem{hunt2025data} K. Hunt and H. Bloomfield, ``Daily electricity demand data for Indian states (2014--2024),'' Zenodo, ver. 1.0, 2025. [Online]. Available: https://doi.org/10.5281/zenodo.14983362
+\bibitem{hong2016} T. Hong and S. Fan, ``Probabilistic electric load forecasting: A tutorial review,'' \emph{International Journal of Forecasting}, vol. 32, no. 3, pp. 914--938, 2016.
+\bibitem{tashman2000} L. J. Tashman, ``Out-of-sample tests of forecasting accuracy: An analysis and review,'' \emph{International Journal of Forecasting}, vol. 16, no. 4, pp. 437--450, 2000.
+\bibitem{bergmeir2012} C. Bergmeir and J. M. Ben\'{\i}tez, ``On the use of cross-validation for time series predictor evaluation,'' \emph{Information Sciences}, vol. 191, pp. 192--213, 2012.
+\bibitem{hyndman2006} R. J. Hyndman and A. B. Koehler, ``Another look at measures of forecast accuracy,'' \emph{International Journal of Forecasting}, vol. 22, no. 4, pp. 679--688, 2006.
+\end{thebibliography}
+
+\end{document}

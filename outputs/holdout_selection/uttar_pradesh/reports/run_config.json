@@ -1,0 +1,164 @@
+{
+  "BASE_PARAMS": {
+    "growth": "linear",
+    "changepoint_prior_scale": 0.05,
+    "seasonality_prior_scale": 10.0,
+    "holidays_prior_scale": 10.0,
+    "seasonality_mode": "additive"
+  },
+  "CHANGEPOINT_RANGE": 0.9,
+  "COVID_LOCKDOWN_PERIODS": [
+    [
+      "covid_lockdown_2020",
+      "2020-03-25",
+      "2020-05-31"
+    ]
+  ],
+  "CV_HORIZON": null,
+  "CV_INITIAL_FRACTION": 0.5,
+  "CV_N_CUTOFFS": 6,
+  "CV_UNCERTAINTY_SAMPLES": 300,
+  "DATA_DIR": "/Users/kiranvenkatravelli/Downloads/esa_prophet_load_forecasting/data",
+  "DATA_FILE": "/Users/kiranvenkatravelli/Downloads/esa_prophet_load_forecasting/data/state_wisedata/corrected_daily_energy_met_MU.csv",
+  "DATETIME_COL": null,
+  "DAYFIRST": null,
+  "DEMAND_COL": null,
+  "DEMAND_UNIT": "MU",
+  "EXCEL_SHEET": 0,
+  "EXTRA_HOLIDAYS_CSV": null,
+  "FIG_DIR": "outputs/holdout_selection/uttar_pradesh/figures",
+  "FIG_DPI": 200,
+  "FOURIER_ORDER": {
+    "daily": 4,
+    "weekly": 3,
+    "yearly": 10
+  },
+  "FUTURE_HORIZON": null,
+  "GROWTH_CANDIDATES": [
+    "linear",
+    "logistic"
+  ],
+  "HOLIDAY_SUBDIV": null,
+  "HOLIDAY_WINDOWS": {
+    "diwali": [
+      -1,
+      1
+    ]
+  },
+  "HORIZONS": null,
+  "HOUR_COL": null,
+  "IMPUTE_FOR_MODEL": false,
+  "INCLUDE_COVID_LOCKDOWN": true,
+  "INTERVAL_WIDTH": 0.95,
+  "LAYOUT": null,
+  "LOGISTIC_CAP_FACTOR": 1.3,
+  "MAPE_EPS_FRACTION": 0.01,
+  "MAX_GAP_TO_INTERPOLATE": 6,
+  "MODEL_DIR": "outputs/holdout_selection/uttar_pradesh/models",
+  "NONPOSITIVE_AS_MISSING": true,
+  "N_CHANGEPOINTS": 25,
+  "OUTLIER_ACTION": "remove",
+  "OUTLIER_METHOD": "rolling_mad",
+  "OUTLIER_THRESHOLD": 6.0,
+  "OUTPUT_DIR": "outputs/holdout_selection/uttar_pradesh",
+  "OUTPUT_PER_TARGET": true,
+  "PARAM_GRID": {
+    "changepoint_prior_scale": [
+      0.001,
+      0.01,
+      0.05,
+      0.1,
+      0.5
+    ],
+    "seasonality_prior_scale": [
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "holidays_prior_scale": [
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "seasonality_mode": [
+      "additive",
+      "multiplicative"
+    ]
+  },
+  "PROCESSED_DIR": "/Users/kiranvenkatravelli/Downloads/esa_prophet_load_forecasting/data/processed",
+  "PROJECT_ROOT": "/Users/kiranvenkatravelli/Downloads/esa_prophet_load_forecasting",
+  "QUICK_PARAM_GRID": {
+    "changepoint_prior_scale": [
+      0.01,
+      0.1
+    ],
+    "seasonality_prior_scale": [
+      10.0
+    ],
+    "holidays_prior_scale": [
+      10.0
+    ],
+    "seasonality_mode": [
+      "additive",
+      "multiplicative"
+    ]
+  },
+  "RANDOM_SEED": 42,
+  "RAW_DIR": "/Users/kiranvenkatravelli/Downloads/esa_prophet_load_forecasting/data/raw",
+  "REPORT_DIR": "outputs/holdout_selection/uttar_pradesh/reports",
+  "RESAMPLE_AGG": "sum",
+  "RESAMPLE_MIN_COVERAGE": 0.8,
+  "RESAMPLE_RULE": null,
+  "RUN_CV": true,
+  "SELECTION_METRIC": "RMSE",
+  "SERIES_RENAME": {
+    "Total": "All India"
+  },
+  "STATE_COL": null,
+  "TABLE_DIR": "outputs/holdout_selection/uttar_pradesh/tables",
+  "TARGETS": [
+    "Maharashtra",
+    "Uttar Pradesh",
+    "All India"
+  ],
+  "TARGET_STATE": "Uttar Pradesh",
+  "TEST_FRACTION": 0.15,
+  "TRAIN_END": null,
+  "TUNING_CV_HORIZON": "365D",
+  "TUNING_CV_INITIAL_FRACTION": 0.5,
+  "TUNING_CV_N_CUTOFFS": 5,
+  "TUNING_EXCLUDE_EVENTS": true,
+  "TUNING_STRATEGY": "oat",
+  "TUNING_VALIDATION": "holdout",
+  "UNCERTAINTY_SAMPLES": 1000,
+  "USE_HOLIDAYS": true,
+  "VAL_END": null,
+  "VAL_FRACTION": 0.15,
+  "ZENODO_API_URL": "https://zenodo.org/api/records/14983362",
+  "ZENODO_RECORD_ID": "14983362",
+  "ZENODO_RECORD_URL": "https://zenodo.org/records/14983362",
+  "versions": {
+    "prophet": "1.5.0",
+    "pandas": "3.0.2",
+    "numpy": "2.4.4",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.10.9",
+    "seaborn": "0.13.2",
+    "holidays": "0.108",
+    "cmdstanpy": "1.3.0"
+  },
+  "frequency": {
+    "label": "daily",
+    "step": "1 days 00:00:00",
+    "start": "2013-01-01 00:00:00",
+    "end": "2024-04-28 00:00:00",
+    "span_days": 4135.0,
+    "daily_seasonality": false,
+    "weekly_seasonality": true,
+    "yearly_seasonality": true,
+    "holidays": true
+  },
+  "target": "Uttar Pradesh"
+}

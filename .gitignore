@@ -1,0 +1,8 @@
+CLAUDE.md
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+venv/
+# Raw Zenodo dataset (133 MB): download from https://zenodo.org/records/14983362
+data/state_wisedata/

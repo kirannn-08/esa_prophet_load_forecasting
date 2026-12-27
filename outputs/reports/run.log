@@ -1,0 +1,13 @@
+2026-11-03 20:12:36,040 | INFO    | ========================================================================
+2026-11-03 20:12:36,041 | INFO    | Stage 0 · Methodology block diagram
+2026-11-03 20:12:36,041 | INFO    | ========================================================================
+2026-11-03 20:12:36,173 | INFO    | Fig. 4.1   -> fig_4_01_methodology_block_diagram.png
+2026-11-03 20:12:36,173 | INFO    | Stage 0 — done in 0.1 s
+2026-11-03 20:12:36,173 | INFO    | ========================================================================
+2026-11-03 20:12:36,173 | INFO    | Stage 1 · Dataset download, inspection and loading
+2026-11-03 20:12:36,173 | INFO    | ========================================================================
+2026-11-03 20:12:36,240 | INFO    | Loaded 3,955 raw rows -> 146,335 tidy observations, 37 series (wide layout)
+2026-11-03 20:12:36,275 | INFO    | Inspection report written to /Users/kiranvenkatravelli/Downloads/esa_prophet_load_forecasting/outputs/reports/dataset_inspection.txt
+2026-11-03 20:12:36,276 | INFO    | Table 3.1   -> table_3_01_dataset_overview.csv
+2026-11-03 20:12:36,276 | INFO    | Stage 1 — done in 0.1 s
+2026-11-03 20:12:36,276 | INFO    | Inspection only. Check outputs/reports/dataset_inspection.txt, adjust config.py, then run again.

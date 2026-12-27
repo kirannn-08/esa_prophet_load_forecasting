@@ -1,0 +1,3 @@
+model,growth,changepoint_prior_scale,seasonality_prior_scale,holidays_prior_scale,seasonality_mode,holidays,n,MAE,MSE,RMSE,MAPE_%,sMAPE_%,R2,mape_points_excluded,significant_changepoints,fit_seconds,RMSE_change_vs_without_%
+with holidays,linear,0.001,0.1,0.01,multiplicative,True,1623,33.61095075197108,1738.8004614822169,41.69892638284848,10.452383734767851,9.913556768470778,0.6529443995338917,0,5,1.5,0.27327627693303214
+without holidays,linear,0.001,0.1,0.01,multiplicative,False,1623,33.48901435222789,1729.3358177387813,41.58528366788883,10.413648585277778,9.878764453986735,0.6548334935905933,0,4,0.6,0.0

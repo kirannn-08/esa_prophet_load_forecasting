@@ -1,0 +1,29 @@
+holiday,mean_deviation_%,days
+diwali_bali_pratipada,-12.879910883197631,11
+diwali_deepavali,-10.006064325125237,11
+republic_day,-9.604308010549461,11
+holi,-9.440237176378606,11
+independence_day,-9.33879494976376,11
+maharashtra_day,-8.24627264201523,10
+dussehra,-7.563276919305971,11
+ganesh_chaturthi,-7.1000389420218815,11
+muharram,-3.74931178455072,11
+maha_shivaratri,-3.0939878704832364,4
+milad_un_nabi,-2.3434824305387205,11
+good_friday,-2.195162351689296,9
+mahatma_gandhi_s_jayanti,-2.0829338502527177,11
+dr_b_r_ambedkar_s_jayanti,-2.0543353958393054,9
+gudi_padwa,-1.7675402584770104,10
+parsi_new_year_shahenshahi,-1.5019966910682512,10
+dr_b_r_ambedkar_s_jayanti / mahavir_jayanti,-0.6857803850285005,1
+guru_nanak_s_jayanti,-0.49921523623392167,11
+mahavir_jayanti,-0.16621161016431968,10
+buddha_purnima,-0.09371751614435589,10
+chhatrapati_shivaji_maharaj_s_jayanti,-0.0776795046447742,10
+id_ul_zuha_bakrid,1.0458741679060537,11
+janmashtami_vaishnava,1.1964874016131184,9
+christmas,1.5014971918462459,11
+id_ul_fitr,1.5044581674093989,11
+ram_navami,1.781871019049519,9
+dr_b_r_ambedkar_s_jayanti / good_friday,2.0664130770021494,1
+janmashtami_vaishnava / parsi_new_year_shahenshahi,13.347457627118642,1

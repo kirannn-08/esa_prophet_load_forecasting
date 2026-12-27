@@ -1,0 +1,3 @@
+component,period_days,fourier_order,mode,peak_to_trough,peak_to_trough_%_of_trend
+yearly,365.25,10,multiplicative,443.71121573213696,13.39872638764339
+weekly,7.0,3,multiplicative,132.23439388382604,3.9930756759478596

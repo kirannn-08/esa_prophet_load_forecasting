@@ -1,0 +1,3 @@
+growth,changepoint_prior_scale,seasonality_prior_scale,holidays_prior_scale,seasonality_mode,holidays,n,MAE,MSE,RMSE,MAPE_%,sMAPE_%,R2,mape_points_excluded,significant_changepoints,fit_seconds
+linear,0.001,0.1,0.01,multiplicative,True,1623,33.61095075197108,1738.8004614822169,41.69892638284848,10.452383734767851,9.913556768470778,0.6529443995338917,0,5,1.5
+logistic,0.001,0.1,0.01,multiplicative,True,1623,34.02255853503553,1762.5655863732266,41.98292017443792,10.729804763289266,10.079146563620183,0.6482010032259735,0,0,1.4

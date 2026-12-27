@@ -1,0 +1,3 @@
+model,growth,changepoint_prior_scale,seasonality_prior_scale,holidays_prior_scale,seasonality_mode,holidays,n,MAE,MSE,RMSE,MAPE_%,sMAPE_%,R2,mape_points_excluded,significant_changepoints,fit_seconds,RMSE_change_vs_without_%
+with holidays,logistic,0.001,10.0,10.0,additive,True,598,211.96381477526606,69293.3304142896,263.23626348641557,5.382549793312231,5.398462711031843,0.4364282295132069,0,0,0.4,-20.951449806669775
+without holidays,logistic,0.001,10.0,10.0,additive,False,598,263.6032823799441,110892.86833262478,333.00580825659,6.462341690049719,6.709137035539167,0.09809371599076278,0,0,0.2,0.0

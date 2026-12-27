@@ -1,0 +1,23 @@
+step,value
+raw_rows,3955
+unparseable_timestamps,0
+exact_duplicate_rows,1821
+conflicting_duplicate_keys,214
+target_state,Maharashtra
+reported_missing_values,0
+native_frequency,daily
+start,2013-01-01 00:00:00
+end,2024-04-28 00:00:00
+grid_points,4136
+absent_timestamps,236
+missing_before_cleaning,236
+nonpositive_set_missing,0
+outliers_flagged,18
+outlier_rule,"rolling_mad, threshold 6.0, action remove"
+missing_after_cleaning,254
+missing_after_cleaning_pct,6.141
+short_gap_values_interpolated,142
+remaining_missing_long_gaps,112
+longest_gap_steps,82
+model_uses_imputed_values,False
+processed_file,/Users/kiranvenkatravelli/Downloads/esa_prophet_load_forecasting/data/processed/maharashtra_daily_processed.csv
